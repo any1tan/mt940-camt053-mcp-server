@@ -1,0 +1,69 @@
+# @any1tan/mt940-camt053-mcp
+
+Parse and reconcile SWIFT MT940 / MT942 and ISO 20022 camt.053 statements on your machine. The package has no runtime npm dependencies and uses integer BigInt cents for exact balance math.
+
+## What it supports
+
+- MT940 / MT942 statement blocks: :20:, :25:, :28C:, :60F: / :60M:, :61:, multi-line :86:, :62F: / :62M:, and :64:.
+- MT :61: booking and value dates, C/D and RC/RD reversal markers, comma or dot decimal amounts, NTRF-style transaction codes, customer references, and bank references.
+- Structured :86: /EREF/, /SVWZ/, /IBAN/, /BIC/ values and ?20 through ?29 subfields.
+- camt.053.001.02 and camt.053.001.08 namespace-aware XML: statement blocks, OPBD/CLBD balances, entries, credit/debit indicators, booking/value dates, end-to-end IDs, remittance text, and debtor/creditor names.
+- Exact opening + signed entries = closing balance checks, repeated reference detection, and a transparent possible date-gap report.
+- Normalized CSV and deterministic FITID OFX 2.2 XML Web Connect .QBO output.
+- IBAN and account number masking by default. Masking does not change amounts or dates.
+
+Amounts with more than two fractional digits are rejected rather than rounded. Potential date gaps are a review signal; weekends and bank holidays can explain a gap.
+
+## Install and use
+
+Requires Node.js 22 or newer.
+
+```sh
+npm install -g @any1tan/mt940-camt053-mcp
+
+mt940-camt053 parse samples/sample-eur-sepa.mt940 --workspace "$PWD"
+mt940-camt053 verify samples/sample-iso20022-camt053.xml --workspace "$PWD"
+mt940-camt053 inspect samples/sample-eur-sepa.mt940 --workspace "$PWD"
+mt940-camt053 convert csv samples/sample-eur-sepa.mt940 --out exports/statement.csv --workspace "$PWD"
+mt940-camt053 convert qbo samples/sample-eur-sepa.mt940 --out exports/statement.qbo --workspace "$PWD"
+```
+
+Workspace (or MCP_WORKSPACE_ROOT) sets the boundary for input and output paths. Output is never overwritten unless --overwrite is present. Use --unmasked only when a trusted local accounting workflow needs the complete account identifier in the export. The MCP server requires MCP_WORKSPACE_ROOT or an explicit --workspace path.
+
+## MCP setup
+
+For a published npm install, configure an MCP client to launch the stdio server:
+
+```json
+{
+  "command": "npx",
+  "args": ["-y", "@any1tan/mt940-camt053-mcp"],
+  "env": {
+    "MCP_WORKSPACE_ROOT": "/absolute/path/to/local/statements"
+  }
+}
+```
+
+For a local checkout, run node bin/mt940-camt053-mcp.mjs --workspace /absolute/path/to/local/statements. The server exposes parse_bank_statement, verify_statement_balances, convert_to_qbo_or_csv, and inspect_sepa_86_tags.
+
+An HTTP MCP endpoint is available for deliberate local integrations:
+
+```sh
+mt940-camt053 serve --host 127.0.0.1 --port 8787 --workspace "$PWD"
+```
+
+Binding beyond loopback requires both --allow-remote and a non-empty Bearer token. Prefer loopback for local workflows.
+
+## Choose the right workflow
+
+| Workflow | Best fit | Where processing happens |
+| --- | --- | --- |
+| This CLI + MCP package | Scriptable local parsing, balance checks, CSV/QBO handoff, and agent tools | Your Node.js process |
+| [MT940 Viewer Workbench and $19 Multi-Bank Batch Pack](https://mt940viewer.com/?utm_source=github&utm_medium=mcp_readme&utm_campaign=mt940_camt053_mcp) | Interactive browser review or batch work across bank exports | Web product workflow |
+| [LedgerLocal for macOS](https://apps.apple.com/us/app/ledgerlocal-bank-statements/id6841832311?mt=12) | Native offline statement workflows on a Mac | macOS app |
+
+If you want a visual review or a ready-made multi-bank batch workflow, the [MT940 Viewer workbench](https://mt940viewer.com/?utm_source=github&utm_medium=mcp_readme&utm_campaign=mt940_camt053_mcp) is the direct next step. For a native Mac workflow, see [LedgerLocal](https://apps.apple.com/us/app/ledgerlocal-bank-statements/id6841832311?mt=12) and its [product page](https://bankstatementextractor.com/mac/?utm_source=github&utm_medium=mcp_readme).
+
+## License
+
+MIT. Sample statements contain synthetic data.

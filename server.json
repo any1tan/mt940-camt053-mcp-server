@@ -1,0 +1,35 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.any1tan/mt940-camt053-mcp",
+  "description": "Parse and audit local MT940/MT942 and camt.053 statements; export exact-cent CSV and QBO files.",
+  "version": "1.0.0",
+  "websiteUrl": "https://mt940viewer.com",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@any1tan/mt940-camt053-mcp",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ],
+      "environmentVariables": [
+        {
+          "name": "MCP_WORKSPACE_ROOT",
+          "description": "Absolute local directory that scopes permitted statement reads and export writes.",
+          "isRequired": true,
+          "isSecret": false
+        }
+      ]
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/any1tan/mt940-camt053-mcp-server",
+    "source": "github"
+  }
+}
