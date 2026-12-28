@@ -37,7 +37,7 @@ For a published npm install, configure an MCP client to launch the stdio server:
 ```json
 {
   "command": "npx",
-  "args": ["-y", "@any1tan/mt940-camt053-mcp"],
+  "args": ["-y", "github:any1tan/mt940-camt053-mcp-server"],
   "env": {
     "MCP_WORKSPACE_ROOT": "/absolute/path/to/local/statements"
   }
