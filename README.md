@@ -60,6 +60,7 @@ Binding beyond loopback requires both --allow-remote and a non-empty Bearer toke
 | --- | --- | --- |
 | This CLI + MCP package | Scriptable local parsing, balance checks, CSV/QBO handoff, and agent tools | Your Node.js process |
 | [MT940 Viewer Workbench and $19 Multi-Bank Batch Pack](https://mt940viewer.com/?utm_source=github&utm_medium=mcp_readme&utm_campaign=mt940_camt053_mcp) | Interactive browser review or batch work across bank exports | Web product workflow |
+| [Browser-Local CSV & QFX to QuickBooks QBO Converter](https://mt940viewer.com/csv-to-qbo-converter/) | Convert standard bank CSV or QFX exports to `.QBO` locally with zero uploads | Browser memory |
 | [LedgerLocal for macOS](https://apps.apple.com/us/app/ledgerlocal-bank-statements/id6841832311?mt=12) | Native offline statement workflows on a Mac | macOS app |
 
 If you want a visual review or a ready-made multi-bank batch workflow, the [MT940 Viewer workbench](https://mt940viewer.com/?utm_source=github&utm_medium=mcp_readme&utm_campaign=mt940_camt053_mcp) is the direct next step. For a native Mac workflow, see [LedgerLocal](https://apps.apple.com/us/app/ledgerlocal-bank-statements/id6841832311?mt=12) and its [product page](https://bankstatementextractor.com/mac/?utm_source=github&utm_medium=mcp_readme).
