@@ -2,6 +2,17 @@
 
 Parse and reconcile SWIFT MT940 / MT942 and ISO 20022 camt.053 statements on your machine. The package has no runtime npm dependencies and uses integer BigInt cents for exact balance math.
 
+## Open-Core (MIT Free) vs. SwiftLedger MT940 & SepaPulse Studio Pro (`$19` One-Time Instant ZIP)
+
+| Edition & Capability | Open-Core MIT (This Repo — `$0`) | [SwiftLedger MT940 Studio Pro (`$19`)](https://ko-fi.com/s/35bd63264a) & [SepaPulse Studio Pro (`$19`)](https://ko-fi.com/s/7deb944a03) |
+| --- | --- | --- |
+| Local `MT940` / `MT942` & `camt.053.001.02`/`.08` parser, `BigInt` cent balance verifier, IBAN masker & CSV/`.QBO` CLI + `stdio` MCP | Included (`MIT`) | Included (`MIT`) |
+| Offline Single-File HTML5 Treasury Studio (`connect-src 'none'`, multi-account visual tie-out, QuickBooks `.QBO` / Xero / DATEV batch export) + Chrome/Firefox MV3 Extension | — | **[SwiftLedger MT940 & camt.053 Studio Pro (`$19`)](https://ko-fi.com/s/35bd63264a)** |
+| ISO 20022 `pain.001` SEPA Credit Transfer `CtrlSum` validator, ECB TARGET2 holiday shifter & 3-way `pain.001 <-> camt.053 <-> ERP` GL reconciler | — | **[SepaPulse Treasury Studio Pro (`$19`)](https://ko-fi.com/s/7deb944a03)** |
+| Checkout & Terms | Free (`npx` / `git clone`) | **[1-Click `$19` SwiftLedger ZIP](https://ko-fi.com/s/35bd63264a)** · **[`$19` SepaPulse ZIP](https://ko-fi.com/s/7deb944a03)** · **[`$19` Batch CLI](https://ko-fi.com/s/2d15a85ad4)** (No Subscription) |
+
+> **Direct `$19` Instant Checkouts:** **[SwiftLedger MT940 Studio Pro (`$19`)](https://ko-fi.com/s/35bd63264a)** · **[SepaPulse ISO 20022 Studio Pro (`$19`)](https://ko-fi.com/s/7deb944a03)** · Free browser workbench: **[mt940viewer.com](https://mt940viewer.com/)** · All bundles: **[ko-fi.com/1tanany/shop](https://ko-fi.com/1tanany/shop)**
+
 ## What it supports
 
 - MT940 / MT942 statement blocks: :20:, :25:, :28C:, :60F: / :60M:, :61:, multi-line :86:, :62F: / :62M:, and :64:.
